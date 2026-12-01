@@ -1,4 +1,4 @@
-<h1><span>Deploy no Render</span></h1><h2><span>Monitoramento Hidrológico Fullstack</span></h2><p><span>Guia de publicação do frontend React + Vite, backend Django REST Framework e banco PostgreSQL no Render.</span></p><div><hr></div><h2><span>1. Arquitetura de publicação</span></h2><p><span>A aplicação utiliza uma arquitetura cliente-servidor, com frontend e backend publicados como serviços independentes.</span></p>
+<p><span>Guia de publicação do frontend React + Vite, backend Django REST Framework e banco PostgreSQL no Render.</span></p><div><hr></div><h2><span>1. Arquitetura de publicação</span></h2><p><span>A aplicação utiliza uma arquitetura cliente-servidor, com frontend e backend publicados como serviços independentes.</span></p>
 Serviço | Tecnologia | Hospedagem
 -- | -- | --
 Frontend | React + TypeScript + Vite | Render Static Site
