@@ -1,5 +1,3 @@
-# Development
-
 ## Ciclo de desenvolvimento
 
 O desenvolvimento do projeto segue um fluxo organizado em etapas:
