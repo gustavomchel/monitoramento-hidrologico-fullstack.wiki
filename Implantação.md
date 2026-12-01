@@ -1,5 +1,3 @@
-# Deploy no Render
-
 ## Monitoramento Hidrológico Fullstack
 
 Guia de publicação do frontend React + TypeScript + Vite, backend Django REST Framework e banco PostgreSQL no Render.
@@ -8,11 +6,9 @@ Guia de publicação do frontend React + TypeScript + Vite, backend Django REST 
 
 A aplicação utiliza uma arquitetura cliente-servidor, com frontend e backend publicados como serviços independentes.
 
-| Serviço | Tecnologia | Hospedagem |
-|---|---|---|
-| Frontend | React + TypeScript + Vite | Render Static Site |
-| Backend | Python + Django REST Framework | Render Web Service |
-| Banco de dados | PostgreSQL | Render PostgreSQL |
+- **Serviço:** Frontend; **Tecnologia:** React + TypeScript + Vite; **Hospedagem:** Render Static Site
+- **Serviço:** Backend; **Tecnologia:** Python + Django REST Framework; **Hospedagem:** Render Web Service
+- **Serviço:** Banco de dados; **Tecnologia:** PostgreSQL; **Hospedagem:** Render PostgreSQL
 
 ### 1.1. Fluxo de comunicação
 
@@ -28,43 +24,6 @@ flowchart TD
     D --> C
     C --> B
 ```
-
-### 1.2. Estrutura do repositório
-
-```text
-monitoramento-hidrologico-fullstack/
-│
-├── backend/
-│   ├── api/
-│   │   ├── data/
-│   │   ├── management/
-│   │   ├── migrations/
-│   │   ├── scripts/
-│   │   ├── models.py
-│   │   ├── serializers.py
-│   │   ├── urls.py
-│   │   └── views.py
-│   │
-│   ├── setup/
-│   │   ├── settings.py
-│   │   ├── urls.py
-│   │   └── wsgi.py
-│   │
-│   ├── manage.py
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── vite.config.ts
-│   └── .env.example
-│
-└── README.md
-```
-
-A organização interna pode receber novos arquivos, mas os diretórios `backend/` e `frontend/` devem permanecer na raiz para corresponder às configurações de publicação descritas neste guia.
 
 ## 2. Preparação do ambiente local
 
@@ -150,23 +109,19 @@ DATABASES = {
 
 Comportamento esperado:
 
-| Ambiente | Banco utilizado |
-|---|---|
-| Desenvolvimento local | SQLite |
-| Produção no Render | PostgreSQL |
+- **Ambiente:** Desenvolvimento local; **Banco utilizado:** SQLite
+- **Ambiente:** Produção no Render; **Banco utilizado:** PostgreSQL
 
 Quando `DATABASE_URL` não estiver definida, o Django utiliza SQLite. Quando estiver definida, utiliza o banco indicado pela URL.
 
 ### 3.2. Variáveis de ambiente
 
-O backend utiliza as seguintes variáveis:
+Configure as variáveis abaixo no ambiente correspondente:
 
-| Variável | Desenvolvimento local | Render |
-|---|---|---|
-| `DJANGO_SECRET_KEY` | Chave local | Chave secreta de produção |
-| `DJANGO_DEBUG` | `True` | `False` |
-| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Hostname do backend |
-| `DATABASE_URL` | Ausente para SQLite | Internal Database URL |
+- **Variável:** `DJANGO_SECRET_KEY`; **Desenvolvimento local:** Chave local; **Render:** Chave secreta de produção
+- **Variável:** `DJANGO_DEBUG`; **Desenvolvimento local:** `True`; **Render:** `False`
+- **Variável:** `DJANGO_ALLOWED_HOSTS`; **Desenvolvimento local:** `localhost,127.0.0.1`; **Render:** Hostname do backend
+- **Variável:** `DATABASE_URL`; **Desenvolvimento local:** Ausente para SQLite; **Render:** Internal Database URL
 
 O arquivo `.env` deve permanecer local e não pode ser enviado ao GitHub.
 
@@ -261,8 +216,6 @@ Se o domínio do frontend mudar, atualize essa configuração e publique novamen
 - `DJANGO_ALLOWED_HOSTS`: define quais hostnames podem acessar o Django.
 - `CORS_ALLOWED_ORIGINS`: define quais origens de navegador podem consumir a API.
 
-O domínio do backend deve estar em `DJANGO_ALLOWED_HOSTS`. O domínio do frontend deve estar em `CORS_ALLOWED_ORIGINS`.
-
 ### 3.5. Configuração de testes
 
 Durante a execução dos testes, o armazenamento de arquivos estáticos pode utilizar o backend simples para evitar erros de manifesto do WhiteNoise na renderização da Browsable API do DRF.
@@ -288,7 +241,7 @@ Essa configuração não substitui o armazenamento de produção. O WhiteNoise c
 
 ### 4.1. Variável de ambiente
 
-O frontend utiliza `VITE_API_BASE_URL` para identificar o endereço base da API Django.
+O frontend utiliza `VITE_API_BASE_URL` como endereço base da API Django.
 
 No desenvolvimento local, o arquivo `frontend/.env` deve conter:
 
@@ -302,9 +255,7 @@ No arquivo `frontend/.env.example`, mantenha o mesmo nome de variável e um valo
 
 No Static Site do Render, configure:
 
-| Key | Value |
-|---|---|
-| `VITE_API_BASE_URL` | `https://monitoramento-hidrologico-fullstack.onrender.com` |
+- **Key:** `VITE_API_BASE_URL`; **Value:** `https://monitoramento-hidrologico-fullstack.onrender.com`
 
 A variável deve apontar para o backend, não para o frontend.
 
@@ -394,8 +345,6 @@ git push origin main
 
 Se estiver trabalhando em outra branch, envie essa branch e integre as alterações à branch conectada ao Render.
 
-O Render só recebe as alterações que foram commitadas e enviadas ao GitHub.
-
 ## 6. Criar o PostgreSQL no Render
 
 No Dashboard do Render:
@@ -413,10 +362,8 @@ No Dashboard do Render:
 
 Na seção `Connect`, o Render disponibiliza duas URLs:
 
-| URL | Utilização |
-|---|---|
-| Internal Database URL | Conexão do Web Service hospedado no Render |
-| External Database URL | Conexão do computador local |
+- **URL:** Internal Database URL; **Utilização:** Conexão do Web Service hospedado no Render
+- **URL:** External Database URL; **Utilização:** Conexão do computador local
 
 **Não confunda as URLs.**
 
@@ -439,11 +386,9 @@ No Dashboard do Render:
 
 Considerando que `manage.py` e `requirements.txt` estão dentro de `backend/`:
 
-| Campo | Valor |
-|---|---|
-| Root Directory | `backend` |
-| Build Command | `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate` |
-| Start Command | `gunicorn setup.wsgi:application` |
+- **Campo:** Root Directory; **Valor:** `backend`
+- **Campo:** Build Command; **Valor:** `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate`
+- **Campo:** Start Command; **Valor:** `gunicorn setup.wsgi:application`
 
 O `Root Directory` define a pasta de referência dos comandos. Por isso, os comandos não devem incluir novamente o prefixo `backend/`.
 
@@ -453,12 +398,10 @@ O comando `gunicorn setup.wsgi:application` corresponde ao módulo WSGI do proje
 
 Na seção `Environment` do Web Service, configure:
 
-| Key | Value |
-|---|---|
-| `DJANGO_SECRET_KEY` | Chave secreta forte |
-| `DJANGO_DEBUG` | `False` |
-| `DJANGO_ALLOWED_HOSTS` | `monitoramento-hidrologico-fullstack.onrender.com` |
-| `DATABASE_URL` | Internal Database URL do PostgreSQL |
+- **Key:** `DJANGO_SECRET_KEY`; **Value:** Chave secreta forte
+- **Key:** `DJANGO_DEBUG`; **Value:** `False`
+- **Key:** `DJANGO_ALLOWED_HOSTS`; **Value:** `monitoramento-hidrologico-fullstack.onrender.com`
+- **Key:** `DATABASE_URL`; **Value:** Internal Database URL do PostgreSQL
 
 O valor de `DJANGO_ALLOWED_HOSTS` deve conter somente o hostname do backend, sem `https://` e sem caminho.
 
@@ -495,11 +438,9 @@ No Dashboard do Render:
 
 ### 8.1. Configurações de publicação
 
-| Campo | Valor |
-|---|---|
-| Root Directory | `frontend` |
-| Build Command | `npm install && npm run build` |
-| Publish Directory | `dist` |
+- **Campo:** Root Directory; **Valor:** `frontend`
+- **Campo:** Build Command; **Valor:** `npm install && npm run build`
+- **Campo:** Publish Directory; **Valor:** `dist`
 
 O diretório `dist` é relativo ao Root Directory configurado.
 
@@ -507,23 +448,17 @@ O diretório `dist` é relativo ao Root Directory configurado.
 
 Na seção `Environment` do Static Site, adicione:
 
-| Key | Value |
-|---|---|
-| `VITE_API_BASE_URL` | `https://monitoramento-hidrologico-fullstack.onrender.com` |
+- **Key:** `VITE_API_BASE_URL`; **Value:** `https://monitoramento-hidrologico-fullstack.onrender.com`
 
 Utilize a URL pública real do Web Service.
-
-Essa variável é utilizada durante a compilação do frontend.
 
 ### 8.3. Configurar rotas do React
 
 Se a aplicação utiliza React Router, configure uma regra de Rewrite em `Redirects/Rewrites` para direcionar as rotas internas ao `index.html`.
 
-| Campo | Valor |
-|---|---|
-| Source | `/*` |
-| Destination | `/index.html` |
-| Action | `Rewrite` |
+- **Campo:** Source; **Valor:** `/*`
+- **Campo:** Destination; **Valor:** `/index.html`
+- **Campo:** Action; **Valor:** `Rewrite`
 
 Essa regra permite acessar e atualizar diretamente páginas como `/painel`, sem receber erro 404 do servidor estático.
 
@@ -690,10 +625,8 @@ Substitua o domínio pelo hostname real do backend, caso seja diferente.
 
 ### 11.1. Endereços dos serviços
 
-| Serviço | Endereço |
-|---|---|
-| Frontend | `https://monitoramento-hidrologico-fullstack-1.onrender.com` |
-| Backend | `https://monitoramento-hidrologico-fullstack.onrender.com` |
+- **Serviço:** Frontend; **Endereço:** `https://monitoramento-hidrologico-fullstack-1.onrender.com`
+- **Serviço:** Backend; **Endereço:** `https://monitoramento-hidrologico-fullstack.onrender.com`
 
 Esses são os domínios utilizados durante a configuração documentada. Se os endereços mudarem no Render, atualize as variáveis e configurações correspondentes.
 
@@ -701,15 +634,13 @@ Esses são os domínios utilizados durante a configuração documentada. Se os e
 
 As rotas da API utilizam `trailing_slash=False`, portanto não devem receber barra final, exceto nas rotas de documentação que foram configuradas com barra final.
 
-| Recurso | Endpoint |
-|---|---|
-| Estações | `/api/stations` |
-| Resumo da estação | `/api/stations/EST-01/summary` |
-| Série de nível | `/api/stations/EST-01/series?metric=level&hours=24` |
-| Série de chuva | `/api/stations/EST-01/series?metric=rain&hours=24` |
-| Swagger | `/api/docs/` |
-| Schema OpenAPI | `/api/schema/` |
-| Administração | `/admin/` |
+- **Recurso:** Estações; **Endpoint:** `/api/stations`
+- **Recurso:** Resumo da estação; **Endpoint:** `/api/stations/EST-01/summary`
+- **Recurso:** Série de nível; **Endpoint:** `/api/stations/EST-01/series?metric=level&hours=24`
+- **Recurso:** Série de chuva; **Endpoint:** `/api/stations/EST-01/series?metric=rain&hours=24`
+- **Recurso:** Swagger; **Endpoint:** `/api/docs/`
+- **Recurso:** Schema OpenAPI; **Endpoint:** `/api/schema/`
+- **Recurso:** Administração; **Endpoint:** `/admin/`
 
 Exemplo de endereço completo:
 
@@ -770,23 +701,21 @@ Teste diretamente `/api/stations` para verificar a API.
 
 ## 12. Solução de problemas
 
-| Sintoma | Causa provável | Verificação |
-|---|---|---|
-| `404 Not Found` na raiz do backend | Não existe rota `/` | Testar `/api/stations` |
-| `404` ao atualizar `/painel` | Regra SPA ausente | Configurar Rewrite para `/index.html` |
-| `Failed to fetch` | Falha na comunicação com a API | Conferir URL, CORS e disponibilidade do backend |
-| Erro de CORS | Origem não autorizada | Conferir `CORS_ALLOWED_ORIGINS` |
-| `DisallowedHost` | Domínio ausente em `ALLOWED_HOSTS` | Corrigir `DJANGO_ALLOWED_HOSTS` |
-| `No module named psycopg` | Driver PostgreSQL ausente | Adicionar `psycopg[binary]` ao `requirements.txt` |
-| `gunicorn: command not found` | Gunicorn ausente | Adicionar `gunicorn` ao `requirements.txt` |
-| CSS ou JS não carregam no Django | Arquivos estáticos não coletados ou servidos | Conferir WhiteNoise, `STATIC_ROOT`, `STORAGES` e `collectstatic` |
-| API retorna `[]` | Banco vazio ou serviço conectado a outro banco | Conferir importação e conexão |
-| Erro de conexão PostgreSQL | URL incorreta ou banco indisponível | Conferir `DATABASE_URL` |
-| `No such table` | Migrations não aplicadas | Executar `python manage.py migrate` |
-| `dbshell` não encontra `psql` | Cliente PostgreSQL ausente no computador | Instalar `postgresql-client` |
-| Frontend continua usando localhost | Variável não incorporada no build | Conferir `VITE_API_BASE_URL` e republicar |
-| CSV não encontrado | Script não executado ou caminho incorreto | Conferir o diretório de saída do `seed.py` e o caminho esperado pelo importador |
-| Erro de arquivos estáticos durante os testes | Manifesto não gerado para o ambiente de testes | Conferir a configuração da seção 3.5 |
+- **Sintoma:** `404 Not Found` na raiz do backend; **Causa provável:** Não existe rota `/`; **Verificação:** Testar `/api/stations`
+- **Sintoma:** `404` ao atualizar `/painel`; **Causa provável:** Regra SPA ausente; **Verificação:** Configurar Rewrite para `/index.html`
+- **Sintoma:** `Failed to fetch`; **Causa provável:** Falha na comunicação com a API; **Verificação:** Conferir URL, CORS e disponibilidade do backend
+- **Sintoma:** Erro de CORS; **Causa provável:** Origem não autorizada; **Verificação:** Conferir `CORS_ALLOWED_ORIGINS`
+- **Sintoma:** `DisallowedHost`; **Causa provável:** Domínio ausente em `ALLOWED_HOSTS`; **Verificação:** Corrigir `DJANGO_ALLOWED_HOSTS`
+- **Sintoma:** `No module named psycopg`; **Causa provável:** Driver PostgreSQL ausente; **Verificação:** Adicionar `psycopg[binary]` ao `requirements.txt`
+- **Sintoma:** `gunicorn: command not found`; **Causa provável:** Gunicorn ausente; **Verificação:** Adicionar `gunicorn` ao `requirements.txt`
+- **Sintoma:** CSS ou JS não carregam no Django; **Causa provável:** Arquivos estáticos não coletados ou servidos; **Verificação:** Conferir WhiteNoise, `STATIC_ROOT`, `STORAGES` e `collectstatic`
+- **Sintoma:** API retorna `[]`; **Causa provável:** Banco vazio ou serviço conectado a outro banco; **Verificação:** Conferir importação e conexão
+- **Sintoma:** Erro de conexão PostgreSQL; **Causa provável:** URL incorreta ou banco indisponível; **Verificação:** Conferir `DATABASE_URL`
+- **Sintoma:** `No such table`; **Causa provável:** Migrations não aplicadas; **Verificação:** Executar `python manage.py migrate`
+- **Sintoma:** `dbshell` não encontra `psql`; **Causa provável:** Cliente PostgreSQL ausente no computador; **Verificação:** Instalar `postgresql-client`
+- **Sintoma:** Frontend continua usando localhost; **Causa provável:** Variável não incorporada no build; **Verificação:** Conferir `VITE_API_BASE_URL` e republicar
+- **Sintoma:** CSV não encontrado; **Causa provável:** Script não executado ou caminho incorreto; **Verificação:** Conferir o diretório de saída do `seed.py` e o caminho esperado pelo importador
+- **Sintoma:** Erro de arquivos estáticos durante os testes; **Causa provável:** Manifesto não gerado para o ambiente de testes; **Verificação:** Conferir a configuração da seção 3.5
 
 ### 12.1. Verificar a variável DATABASE_URL
 
