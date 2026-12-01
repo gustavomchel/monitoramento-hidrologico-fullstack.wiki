@@ -1,5 +1,3 @@
-# Architecture
-
 ## Arquitetura do sistema
 
 O projeto utiliza uma arquitetura cliente-servidor, com frontend e backend desacoplados.
