@@ -665,14 +665,3 @@ O Render executará um novo deploy automaticamente quando a integração com o G
 - [ ] Navegação e atualização das rotas funcionam.
 
 ---
-
-## 15. Referências
-
-- [[Repositório do projeto](https://github.com/vitorhngo/monitoramento-hidrologico-fullstack)](https://github.com/vitorhngo/monitoramento-hidrologico-fullstack)
-- [[Render: Django](https://render.com/docs/deploy-django)](https://render.com/docs/deploy-django)
-- [[Render: Static Sites](https://render.com/docs/static-sites)](https://render.com/docs/static-sites)
-- [[Render: PostgreSQL](https://render.com/docs/databases)](https://render.com/docs/databases)
-- [[Django REST Framework](https://www.django-rest-framework.org/)](https://www.django-rest-framework.org/)
-- [[Vite](https://vite.dev/)](https://vite.dev/)
-
-**Princípio operacional:** o frontend utiliza a URL pública do backend para consumir a API; o backend utiliza a URL interna do PostgreSQL no Render; e a carga inicial executada localmente utiliza a URL externa do mesmo banco.
