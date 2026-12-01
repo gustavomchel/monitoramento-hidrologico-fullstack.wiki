@@ -62,6 +62,8 @@ flowchart TD
     E --> F[Pull Request]
     F --> G[Revisão]
     G --> H[develop]
+    H --> A[main]
+
 ```
 
 ### Pull Requests
