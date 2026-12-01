@@ -1,5 +1,3 @@
-# Home
-
 ## Visão geral
 
 O **Monitoramento Hidrológico** é uma aplicação web fullstack desenvolvida para consultar e visualizar dados simulados de monitoramento de estações hidrológicas.
