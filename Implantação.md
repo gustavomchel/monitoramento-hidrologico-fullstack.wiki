@@ -1,7 +1,3 @@
-## Monitoramento Hidrológico Fullstack
-
-Guia de publicação do frontend React + TypeScript + Vite, backend Django REST Framework e banco PostgreSQL no Render.
-
 ## 1. Arquitetura de publicação
 
 A aplicação utiliza uma arquitetura cliente-servidor, com frontend e backend publicados como serviços independentes.
