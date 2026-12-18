@@ -36,6 +36,6 @@ O projeto contempla:
 ## Estrutura do Wiki
 
 - **Home:** visão geral, objetivos e escopo do projeto.
-- **Architecture:** arquitetura, modelagem de dados e comunicação entre os componentes.
-- **Development:** regras de negócio, organização do Git e testes.
-- **Deployment:** banco de dados e hospedagem no Render.
+- **Arquitetura:** arquitetura, modelagem de dados e comunicação entre os componentes.
+- **Desenvolvimento:** regras de negócio, organização do Git e testes.
+- **Implantação:** banco de dados e hospedagem no Render.
