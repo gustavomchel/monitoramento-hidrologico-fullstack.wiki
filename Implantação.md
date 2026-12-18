@@ -199,7 +199,7 @@ Configure a origem autorizada:
 
 ```python
 CORS_ALLOWED_ORIGINS = [
-    "https://monitoramento-hidrologico-fullstack-1.onrender.com",
+    "https://monitoramento-hidrologico-full.onrender.com",
 ]
 ```
 
