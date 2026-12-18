@@ -31,11 +31,11 @@ O projeto contempla:
 - **Banco de dados:** SQLite em ambiente local e PostgreSQL em produção.
 - **Documentação da API:** drf-spectacular, Swagger e ReDoc.
 - **Versionamento:** Git e GitHub.
-- **Implantação:** Docker, Nginx e Render.
+- **Implantação:** Render.
 
 ## Estrutura do Wiki
 
 - **Home:** visão geral, objetivos e escopo do projeto.
 - **Architecture:** arquitetura, modelagem de dados e comunicação entre os componentes.
 - **Development:** regras de negócio, organização do Git e testes.
-- **Deployment:** containers, Docker, Nginx, banco de dados e hospedagem no Render.
+- **Deployment:** banco de dados e hospedagem no Render.
